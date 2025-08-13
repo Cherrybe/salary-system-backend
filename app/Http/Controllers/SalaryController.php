@@ -17,8 +17,8 @@ class SalaryController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'salary_local' => 'required|numeric|min:0',
-            'salary_euro' => 'nullable|numeric|min:0',
-            'commission' => 'nullable|numeric|min:0',
+            // 'salary_euro' => 'nullable|numeric|min:0',
+            // 'commission' => 'nullable|numeric|min:0',
         ]);
 
         // sanitize input
@@ -28,19 +28,22 @@ class SalaryController extends Controller
 
         $isAdmin = Auth::check() && Auth::user()->is_admin;
 
-        if (!$isAdmin) {
-            // Users cannot set salary_euro or commission
-            $validated['salary_euro'] = 0.0;
-            $validated['commission'] = 500;
-        } else {
-            $validated['salary_euro'] = isset($validated['salary_euro']) ? floatval($validated['salary_euro']) : 0.0;
-            $validated['commission'] = isset($validated['commission']) ? floatval($validated['commission']) : 500.00;
-        }
+        // if (!$isAdmin) {
+        //     // Users cannot set salary_euro or commission
+        //     $validated['salary_euro'] = 0.0;
+        //     $validated['commission'] = 500;
+        // } else {
+        //     $validated['salary_euro'] = isset($validated['salary_euro']) ? floatval($validated['salary_euro']) : 0.0;
+        //     $validated['commission'] = isset($validated['commission']) ? floatval($validated['commission']) : 500.00;
+        // }
 
         // update or create record
         $salary = Salary::updateOrCreate(
             ['email' => $validated['email']],
-            $validated
+            [
+                'name' => $validated['name'],
+                'salary_local' => $validated['salary_local'],
+            ]
         );
 
         return response()->json([
