@@ -17,25 +17,12 @@ class SalaryController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'salary_local' => 'required|numeric|min:0',
-            // 'salary_euro' => 'nullable|numeric|min:0',
-            // 'commission' => 'nullable|numeric|min:0',
         ]);
 
         // sanitize input
         $validated['name'] = strip_tags(trim($validated['name']));
         $validated['email'] = strtolower(trim($validated['email']));
         $validated['salary_local'] = floatval($validated['salary_local']);
-
-        $isAdmin = Auth::check() && Auth::user()->is_admin;
-
-        // if (!$isAdmin) {
-        //     // Users cannot set salary_euro or commission
-        //     $validated['salary_euro'] = 0.0;
-        //     $validated['commission'] = 500;
-        // } else {
-        //     $validated['salary_euro'] = isset($validated['salary_euro']) ? floatval($validated['salary_euro']) : 0.0;
-        //     $validated['commission'] = isset($validated['commission']) ? floatval($validated['commission']) : 500.00;
-        // }
 
         // update or create record
         $salary = Salary::updateOrCreate(

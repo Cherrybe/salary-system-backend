@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class Salary extends Model
 {
     protected $fillable = ['name', 'email', 'salary_local', 'salary_euro', 'commission'];
-
     // ensure displayed_salary is always in api output
     protected $appends = ['displayed_salary'];
 
